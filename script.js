@@ -1,22 +1,35 @@
 // Get DOM elements
-const taskInput = document.getElementById('taskInput');
-const addBtn = document.getElementById('addBtn');
-const taskList = document.getElementById('taskList');
-const progressCount = document.getElementById('progressCount');
-const progressFill = document.getElementById('progressFill');
+let taskInput, addBtn, taskList, progressCount, progressFill;
 
 // Load tasks from localStorage on page load
 window.addEventListener('DOMContentLoaded', () => {
+    // Initialize elements
+    taskInput = document.getElementById('taskInput');
+    addBtn = document.getElementById('addBtn');
+    taskList = document.getElementById('taskList');
+    progressCount = document.getElementById('progressCount');
+    progressFill = document.getElementById('progressFill');
+
+    // Add event listeners
+    addBtn.addEventListener('click', addTask);
+    taskInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            addTask();
+        }
+    });
+
+    // Initialize the existing tasks with event listeners
+    taskList.querySelectorAll('.task-item').forEach((item) => {
+        const checkbox = item.querySelector('.task-checkbox');
+        const deleteBtn = item.querySelector('.delete-btn');
+        
+        checkbox.addEventListener('change', () => toggleTask(item, checkbox));
+        deleteBtn.addEventListener('click', () => deleteTask(item));
+    });
+
+    // Load saved tasks and update
     loadTasks();
     updateProgress();
-});
-
-// Event listeners
-addBtn.addEventListener('click', addTask);
-taskInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') {
-        addTask();
-    }
 });
 
 // Add new task
@@ -36,7 +49,7 @@ function addTask() {
             <input type="checkbox" class="task-checkbox">
             <span class="task-text">${escapeHtml(taskText)}</span>
         </div>
-        <span class="task-status">☐</span>
+        <span class="task-status"></span>
         <button class="delete-btn">Delete</button>
     `;
 
