@@ -32,6 +32,12 @@
             <!-- Right Column: Task List -->
             <div class="column right-column">
                 <h2>📋 My To-Do Items</h2>
+                <div class="progress-section">
+                    <p class="progress-text">Progress: <span id="progressCount">0</span>/<span id="totalCount">5</span></p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
                 <ul id="taskList" class="task-list">
                     <li class="task-item">
                         <div class="task-content">
@@ -39,6 +45,7 @@
                             <span class="task-text">Study well</span>
                         </div>
                         <span class="task-status">☐</span>
+                        <button class="delete-btn">Delete</button>
                     </li>
                     <li class="task-item">
                         <div class="task-content">
@@ -46,6 +53,7 @@
                             <span class="task-text">Do exercises</span>
                         </div>
                         <span class="task-status">☐</span>
+                        <button class="delete-btn">Delete</button>
                     </li>
                     <li class="task-item">
                         <div class="task-content">
@@ -53,6 +61,7 @@
                             <span class="task-text">Complete a project</span>
                         </div>
                         <span class="task-status">☐</span>
+                        <button class="delete-btn">Delete</button>
                     </li>
                     <li class="task-item">
                         <div class="task-content">
@@ -60,6 +69,7 @@
                             <span class="task-text">Complete your incomplete tasks</span>
                         </div>
                         <span class="task-status">☐</span>
+                        <button class="delete-btn">Delete</button>
                     </li>
                     <li class="task-item">
                         <div class="task-content">
@@ -67,14 +77,9 @@
                             <span class="task-text">Finish homeworks</span>
                         </div>
                         <span class="task-status">☐</span>
+                        <button class="delete-btn">Delete</button>
                     </li>
                 </ul>
-                <div class="progress-section">
-                    <p class="progress-text">Progress: <span id="progressCount">0</span>/5</p>
-                    <div class="progress-bar">
-                        <div class="progress-fill" id="progressFill"></div>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
